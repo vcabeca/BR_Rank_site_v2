@@ -161,6 +161,11 @@ th.active .arrow {
   color: red;
 }
 
+.row-total-radio {
+  background-color: var(--primary-light);
+  font-weight: var(--font-weight-bold);
+}
+
 td {
   padding: var(--spacing-md) var(--spacing-lg);
   border: none;

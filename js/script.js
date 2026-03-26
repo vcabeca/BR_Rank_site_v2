@@ -5,17 +5,27 @@ function showAlert(msg) {
   el.style.display = 'block';
 }
 
+function getSpecialIndex(nome) {
+  const specials = [
+    'outras estações',
+    'não sabe estação/posto',
+    'total rádio'
+  ];
+  nome = (nome || '').trim().toLowerCase();
+  const idx = specials.indexOf(nome);
+  return idx >= 0 ? idx : -1;
+}
+
 function reindexPositions(tableId) {
   const tb = document.querySelector('#' + tableId + ' tbody');
   const rows = Array.from(tb.rows);
 
   rows.forEach((tr, i) => {
     if (tableId === 'rankingTable') {
-      // tabela de Estações: duas últimas linhas sem número
-      const isLastTwo = i >= rows.length - 2;
-      tr.cells[0].textContent = isLastTwo ? '' : (i + 1);
+      const emissora = tr.cells[1] ? tr.cells[1].textContent : '';
+      const specialIndex = getSpecialIndex(emissora);
+      tr.cells[0].textContent = specialIndex !== -1 ? '-' : (i + 1);
     } else {
-      // outras tabelas (Ranking de Grupos, etc.): numerar sempre
       tr.cells[0].textContent = i + 1;
     }
   });
@@ -44,25 +54,23 @@ function attachSorting(tableId) {
       const type = th.dataset.type;
       const rows = Array.from(tb.rows);
 
-      const isSpecial = nome => {
-        nome = nome.trim().toLowerCase();
-        return nome === 'outras estações' || nome === 'não sabe estação/posto';
-      };
-
       rows.sort((a, b) => {
         // emissora está sempre na coluna 2 (índice 1 em cells)
-        const nomeA = a.cells[1].textContent;
-        const nomeB = b.cells[1].textContent;
+        const nomeA = a.cells[1] ? a.cells[1].textContent : '';
+        const nomeB = b.cells[1] ? b.cells[1].textContent : '';
 
-        const aSpecial = isSpecial(nomeA);
-        const bSpecial = isSpecial(nomeB);
+        const aSpecialIndex = getSpecialIndex(nomeA);
+        const bSpecialIndex = getSpecialIndex(nomeB);
 
-        // especiais vão sempre para o fim
-        if (aSpecial && !bSpecial) return 1;
-        if (!aSpecial && bSpecial) return -1;
+        if (aSpecialIndex !== bSpecialIndex) {
+          // itens não especiais (index -1) ficam antes, e especiais seguem pela ordem definida
+          if (aSpecialIndex === -1) return -1;
+          if (bSpecialIndex === -1) return 1;
+          return aSpecialIndex - bSpecialIndex;
+        }
 
-        let A = a.cells[dataCol + 1].textContent.trim();
-        let B = b.cells[dataCol + 1].textContent.trim();
+        let A = a.cells[dataCol + 1] ? a.cells[dataCol + 1].textContent.trim() : '';
+        let B = b.cells[dataCol + 1] ? b.cells[dataCol + 1].textContent.trim() : '';
 
         if (type === 'number') {
           const toNum = s => {
@@ -110,13 +118,14 @@ function fillBody(linhas, tableId) {
     const tr = document.createElement('tr');
 
     const tdPos = document.createElement('td');
-    // se for uma das duas últimas linhas, não mostra posição
-    if (idx < linhas.length - 2) {
-      tdPos.textContent = idx + 1;
-    } else {
-      tdPos.textContent = '';
-    }
+    const emissoraLower = (linha.emissora || '').trim().toLowerCase();
+    const specialIndex = getSpecialIndex(emissoraLower);
+    tdPos.textContent = specialIndex !== -1 ? '-' : (idx + 1);
     tr.appendChild(tdPos);
+
+    if (emissoraLower === 'total rádio') {
+      tr.classList.add('row-total-radio');
+    }
 
     const tdEm = document.createElement('td');
     tdEm.textContent = linha.emissora;
