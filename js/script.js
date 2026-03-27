@@ -8,7 +8,7 @@ function showAlert(msg) {
 function getSpecialIndex(nome) {
   const specials = [
     'outras estações',
-    'não sabe estação/posto',
+    'sem identificação de estação',
     'total rádio'
   ];
   nome = (nome || '').trim().toLowerCase();
@@ -128,7 +128,11 @@ function fillBody(linhas, tableId) {
     }
 
     const tdEm = document.createElement('td');
-    tdEm.textContent = linha.emissora;
+    let emissoraNome = linha.emissora;
+    if (emissoraNome === 'Não sabe estação/posto') {
+      emissoraNome = 'Sem identificação de Estação';
+    }
+    tdEm.textContent = emissoraNome;
     tdEm.className = 'col-emissora';
     tr.appendChild(tdEm);
 
