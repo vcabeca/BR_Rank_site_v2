@@ -225,8 +225,8 @@ tr:nth-child(even) {
 
 /* === RODAPÉ - INFORMAÇÕES COMPLEMENTARES === */
 .rodape-info-complementar {
-  margin: var(--spacing-md) var(--spacing-container) 0 var(--spacing-container);
-  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-xl) var(--spacing-lg);
+  margin: 0.4rem 3rem 0 3rem;
+  padding: var(--spacing-lg) 4rem var(--spacing-xl) 4rem; /* maior afastamento lateral */
   font-size: 0.9rem;
   color: var(--text-secondary);
   background-color: var(--bg-footer);
@@ -274,6 +274,41 @@ tr:nth-child(even) {
 
 .logo-rodape-minerva {
   width: 200px;
+}
+
+/* === COLLAPSIBLE NOTE === */
+.collapsible-note h3 {
+  font-weight: bold;
+  font-size: 1em;
+  color: var(--primary-color);
+}
+
+.collapsible-header {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-md);
+}
+
+.toggle-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.collapsible-content {
+  display: none;
+  margin-top: var(--spacing-sm);
+}
+
+.collapsible-content.show {
+  display: block;
+}
+
+.collapsible-content p {
+  margin: 0.3em 0;
+  margin-left: 1em;
+  text-indent: 0;
 }
 
 /* === RESPONSIVE === */

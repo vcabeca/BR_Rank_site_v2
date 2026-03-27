@@ -211,7 +211,8 @@ function setupSelect(vagas, dados) {
 document.getElementById('export-button').addEventListener('click', () => {
   const vaga = document.getElementById('datasetSelect').value;
   const rows = document.querySelectorAll('#rankingTable tbody tr');
-  let csv = 'Pos;Emissora;Reach Semanal;Aud Acumulada Véspera;Share Aud\n';
+  let csv = 'Vaga;' + vaga + '\n';
+  csv += 'Pos;Emissora;Reach Semanal;Aud Acumulada Véspera;Share Aud\n';
   
   rows.forEach(tr => {
     csv += Array.from(tr.cells).map(td => td.textContent.trim()).join(';') + '\n';
@@ -228,10 +229,7 @@ document.getElementById('export-button').addEventListener('click', () => {
 
 // --- DOWNLOAD PDF ---
 document.getElementById('info-button').addEventListener('click', () => {
-  const link = document.createElement('a');
-  link.href = 'Bareme_Radio-Nota_Tecnica_de_Rank.pdf';
-  link.download = 'Bareme_Radio-Nota_Tecnica_de_Rank.pdf';
-  link.click();
+  window.open('./files/BaremeRadio-Sintese%20Metodologica_2026.pdf', '_blank');
 });
 
 // --- INIT ---
@@ -252,3 +250,16 @@ document.getElementById('info-button').addEventListener('click', () => {
     showAlert('⚠️ ' + err.message);
   }
 })();
+
+// Collapsible note functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const headers = document.querySelectorAll('.collapsible-header');
+  headers.forEach(header => {
+    header.addEventListener('click', function() {
+      const content = this.nextElementSibling;
+      content.classList.toggle('show');
+      const icon = this.querySelector('.toggle-icon');
+      icon.src = content.classList.contains('show') ? './files/minus-colapse.png' : './files/Plus-colapse.png';
+    });
+  });
+});
